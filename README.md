@@ -1,61 +1,160 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Posts-API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-12.0+-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
-## About Laravel
+## 📝 Descripción
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Posts-API** es una API RESTful desarrollada con Laravel que proporciona funcionalidades CRUD (Create, Read, Delete) para la gestión de posts. Este proyecto está diseñado como una aplicación de práctica de desarrollo de APIs con Laravel, incluyendo autenticación mediante Sanctum, versionado de APIs, y una arquitectura escalable.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### ✨ Características
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Autenticación JWT** con Laravel Sanctum
+- **API Versionada** (V1 y V2)
+- **Base de datos SQLite** para desarrollo rápido
+- **CRUD** para posts
 
-## Learning Laravel
+## 🛠️ Tecnologías Utilizadas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **PHP 8.2+** - Lenguaje de programación backend
+- **Laravel 12.0+** - Framework PHP para desarrollo web
+- **SQLite** - Base de datos ligera y portable
+- **Laravel Sanctum** - Autenticación API
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 📋 Prerrequisitos
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Software Requerido
 
-## Laravel Sponsors
+- **PHP 8.2 o superior**
+- **Composer** (gestor de dependencias de PHP)
+- **Node.js** (versión 18 o superior)
+- **npm** o **yarn** (gestor de paquetes de Node.js)
+- **Git** (control de versiones)
+- **SQLite**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```
 
-### Premium Partners
+## 🚀 Instalación y Configuración
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 1. Clonar el Repositorio
 
-## Contributing
+```bash
+git clone git@github.com:OscarS05/Posts-API-laravel.git
+cd api-laravel
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Instalar Dependencias
 
-## Code of Conduct
+```bash
+# Instalar dependencias de PHP
+composer install
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Instalar dependencias de Node.js
+npm install
+```
 
-## Security Vulnerabilities
+### 3. Configurar Variables de Entorno
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Copiar archivo de configuración
+cp .env.example .env
 
-## License
+# Generar clave de aplicación
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 4. Configurar Base de Datos
+
+```bash
+# Crear archivo de base de datos SQLite
+touch database/database.sqlite
+
+# Ejecutar migraciones
+php artisan migrate
+
+# (Opcional) Ejecutar seeders para datos de prueba
+php artisan db:seed
+```
+
+### 5. Configurar Autenticación
+
+```bash
+# Publicar configuración de Sanctum
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+```
+
+## 🏃‍♂️ Ejecutar el Proyecto
+
+### Servidor de Desarrollo
+
+```bash
+# Iniciar servidor de desarrollo
+php artisan serve
+
+# El servidor estará disponible en: http://localhost:8000
+```
+
+### Comando de Desarrollo Completo
+
+```bash
+# Ejecutar todos los servicios de desarrollo
+composer run dev
+
+# Esto ejecutará:
+# - Servidor Laravel (http://localhost:8000)
+```
+
+## 📚 Endpoints de la API
+
+### Autenticación
+
+```
+POST /api/login
+```
+
+### Posts (V1)
+```
+GET    /api/v1/posts          - Listar posts (con paginación)
+GET    /api/v1/posts/{id}     - Obtener post específico
+DELETE /api/v1/posts/{id}     - Eliminar post
+```
+
+### Posts (V2)
+```
+GET    /api/v2/posts          - Listar posts
+GET    /api/v2/posts/{id}     - Obtener post específico
+```
+
+### Autenticación Requerida
+
+Todos los endpoints de posts requieren autenticación. Incluye el token en el header:
+
+```
+Authorization: Bearer {token}
+```
+
+## 📁 Estructura del Proyecto
+
+```
+api-laravel/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   └── Api/
+│   │   │       ├── V1/
+│   │   │       │   └── PostController.php
+│   │   │       ├── V2/
+│   │   │       └── LoginController.php
+│   │   └── Resources/
+│   └── Models/
+├── database/
+│   ├── migrations/
+│   └── database.sqlite
+├── routes/
+│   └── api.php
+```
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
